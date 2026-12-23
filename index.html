@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors Game</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #ffd369;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.score-board h3 {
+    color: #ffd369;
+    margin-bottom: 10px;
+}
+
+.score-board span {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.choices button {
+    background: #ffd369;
+    color: #222;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.choices button:hover {
+    transform: translateY(-7px) scale(1.08);
+    background: #ffb703;
+    box-shadow: 0 5px 20px #ffd36966;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #ffd369;
+}
+
+.play-btn {
+    background: #06d6a0;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.play-btn:hover {
+    background: #00b386;
+    transform: scale(1.05);
+}
+
+#errorMessage {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-top: 15px;
+    min-height: 22px;
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+}
+
+.result-box {
+    background: rgba(0,0,0,0.3);
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    line-height: 2;
+}
+
+#result {
+    color: #ffd369;
+    font-size: 25px;
+    margin-top: 10px;
+    animation: appear 0.5s ease;
+}
+
+.reset-btn {
+    margin-top: 20px;
+    background: #ef476f;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.reset-btn:hover {
+    background: #d62850;
+    transform: scale(1.05);
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 22px 15px;
+    }
+
+    .choices button {
+        padding: 12px;
+        font-size: 14px;
+    }               
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .play-btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✊ Rock Paper Scissors ✌️</h1>
+    <p class="subtitle">Challenge the Computer!</p>
+
+    <!-- Score Board -->
+    <div class="score-board">
+        <div>
+            <h3>You</h3>
+            <span id="userScore">0</span>
+        </div>
+
+        <div>
+            <h3>Computer</h3>
+            <span id="computerScore">0</span>
+        </div>
+    </div>
+
+    <h2>Make Your Choice</h2>
+
+    <!-- Choice Buttons -->
+    <div class="choices">
+        <button onclick="playGame('Rock')">✊ Rock</button>
+        <button onclick="playGame('Paper')">✋ Paper</button>
+        <button onclick="playGame('Scissors')">✌️ Scissors</button>
+    </div>
+
+    <h3>Or Enter Your Choice</h3>
+
+    <!-- User Input -->
+    <div class="input-section">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Enter Rock, Paper or Scissors"
+            autocomplete="off"
+        >
+
+        <button class="play-btn" onclick="validateInput()">
+            Play
+        </button>
+    </div>
+
+    <!-- Error Message -->
+    <p id="errorMessage"></p>
+
+    <!-- Game Result -->
+    <div class="result-box">
+        <p id="userChoice">Your Choice: -</p>
+
+        <p id="computerChoice">Computer Choice: -</p>
+
+        <h2 id="result">Let's Play!</h2>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">
+        🔄 Reset Game
+    </button>
+
+</div>
+
+<script>
+
+// Score variables
+let userScore = 0;
+let computerScore = 0;
+
+// Valid input choices
+const validChoices = ["rock", "paper", "scissors"];
+
+// INPUT VALIDATION FUNCTION
+function validateInput() {
+
+    const input = document.getElementById("userInput");
+
+    const userChoice = input.value.trim().toLowerCase();
+
+    const errorMessage = document.getElementById("errorMessage");
+
+    // Check empty input
+    if (userChoice === "") {
+        showError("Please enter your choice!");
+        return;
+    }
+
+    // Check whether input is valid
+    if (!validChoices.includes(userChoice)) {
+
+        showError(
+            "Invalid Input! Enter only Rock, Paper or Scissors."
+        );
+
+        return;
+    }
+
+    // Clear error message
+    errorMessage.innerText = "";
+
+    // Convert first letter to uppercase
+    const formattedChoice =
+        userChoice.charAt(0).toUpperCase() +
+        userChoice.slice(1);
+
+    playGame(formattedChoice);
+}
+
+// ERROR DISPLAY FUNCTION
+function showError(message) {
+
+    const errorMessage = document.getElementById("errorMessage");
+
+    errorMessage.innerText = message;
+
+    errorMessage.classList.remove("shake");
+
+    void errorMessage.offsetWidth;
+
+    errorMessage.classList.add("shake");
+
+    document.getElementById("result").innerText =
+        "Invalid Choice!";
+}
+
+// MAIN GAME FUNCTION
+function playGame(userChoice) {
+
+    document.getElementById("errorMessage").innerText = "";
+
+    // Valid choices
+    const choices = ["Rock", "Paper", "Scissors"];
+
+    // Computer randomly selects
+    const computerChoice =
+        choices[Math.floor(Math.random() * choices.length)];
+
+    // Display choices
+    document.getElementById("userChoice").innerText =
+        "Your Choice: " + userChoice;
+
+    document.getElementById("computerChoice").innerText =
+        "Computer Choice: " + computerChoice;
+
+    let result = "";
+
+    // Game logic
+    if (userChoice === computerChoice) {
+
+        result = "🤝 It's a Draw!";
+
+    }
+
+    else if (
+        (userChoice === "Rock" && computerChoice === "Scissors") ||
+        (userChoice === "Paper" && computerChoice === "Rock") ||
+        (userChoice === "Scissors" && computerChoice === "Paper")
+    ) {
+
+        result = "🎉 You Win!";
+
+        userScore++;
+
+    }
+
+    else {
+
+        result = "😢 Computer Wins!";
+
+        computerScore++;
+
+    }
+
+    // Display result
+    document.getElementById("result").innerText = result;
+
+    // Update scores
+    document.getElementById("userScore").innerText = userScore;
+
+    document.getElementById("computerScore").innerText =
+        computerScore;
+
+    // Clear input
+    document.getElementById("userInput").value = "";
+}
+
+// RESET GAME FUNCTION
+function resetGame() {
+
+    userScore = 0;
+    computerScore = 0;
+
+    document.getElementById("userScore").innerText = 0;
+
+    document.getElementById("computerScore").innerText = 0;
+
+    document.getElementById("userChoice").innerText =
+        "Your Choice: -";
+
+    document.getElementById("computerChoice").innerText =
+        "Computer Choice: -";
+
+    document.getElementById("result").innerText =
+        "Let's Play!";
+
+    document.getElementById("errorMessage").innerText = "";
+
+    document.getElementById("userInput").value = "";
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("userInput").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            validateInput();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
